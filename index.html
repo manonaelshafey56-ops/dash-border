@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="css/all.min.css" />
+     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+    <link rel="stylesheet" href="css/bootstrap.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <title>Water Quality Dashboard</title>
+</head>
+<body>
+  
+<div class="grid">
+
+  <!-- Left column -->
+  <div class="card">
+    <h2>water Quality</h2>
+
+    <div class="values" style="margin-top:12px;">
+      <!-- pH -->
+      <div class="value">
+        <div class="icon ph"><i class="fas fa-tint"></i></div>
+        <div>
+          <div class="label">pH</div>
+          <div class="num" id="phVal">6.8</div>
+        </div>
+      </div>
+
+      <!-- Turbidity -->
+      <div class="value">
+        <div class="icon turb"><i class="fas fa-water"></i></div>
+        <div>
+          <div class="label">Turbidity</div>
+          <div class="num" id="turbVal">3.5 NTU</div>
+        </div>
+      </div>
+
+      <!-- TDS -->
+      <div class="value">
+        <div class="icon tds"><i class="fas fa-flask"></i></div>
+        <div>
+          <div class="label">TDS</div>
+          <div class="num" id="tdsVal">420 mg/L</div>
+        </div>
+      </div>
+
+      <!-- Temperature -->
+      <div class="value">
+        <div class="icon temp"><i class="fas fa-thermometer-half"></i></div>
+        <div>
+          <div class="label">Temperature</div>
+          <div class="num" id="tempVal">18.7 °C</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right column: chart -->
+  <div class="card">
+    <h2>water Quality trends</h2>
+    <div class="chart-wrap">
+      <canvas id="trendChart"></canvas>
+    </div>
+
+  </div>
+
+  <!-- Left bottom: recommendations -->
+
+  <div class="card">
+    <h2>recommendations</h2>
+
+    <div class="rec-item warn">
+      <div class="dot"><i class="fas fa-exclamation-circle"></i></div>
+      <div class="rec-text">
+        <div class="t">High Turbidity</div>
+        <div class="s">check for potential sources of contamination</div>
+      </div>
+    </div>
+
+    <div class="rec-item caution">
+      <div class="dot"><i class="fas fa-exclamation-triangle"></i></div>
+      <div class="rec-text">
+        <div class="t">Low pH</div>
+        <div class="s">consider adjusting the ph levels</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right bottom: map -->
+  <div class="card">
+    <h2>problematic locations</h2>
+    <div id="map"></div>
+  </div>
+
+</div>
+
+
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+     <script src="js/bootstrap.bundle.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
